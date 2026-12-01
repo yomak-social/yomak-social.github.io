@@ -99,7 +99,7 @@ function modal(h){openModal('<button class="close" aria-label="إغلاق" oncli
 window.ykImpOpen=function(){ST=null;modal('<p class="muted" style="font-size:13px">اختار كشف الحساب (PDF) من البنك. الملف بيتقري على جهازك بس، ومابيترفعش لأي سيرفر ومحدش يشوفه. التطبيق بيحوله لعمليات ورسوم بنفس طريقة التسجيل اليدوي، ويتخطى المكرر ويقارن الأرقام بملخص الكشف.</p><input type="file" accept="application/pdf" id="impF" class="input" onchange="ykImpPick(this)"><p id="impS" class="muted"></p><div id="impR"></div>')};
 async function readPdf(file){
   const buf=await file.arrayBuffer();
-  const lib=await import("./vendor/pdfjs/pdf.min.mjs");lib.GlobalWorkerOptions.workerSrc=new URL("./vendor/pdfjs/pdf.worker.min.mjs",location.href).href;
+  const lib=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs");lib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs";
   const doc=await lib.getDocument({data:buf,isEvalSupported:false,useSystemFonts:false}).promise;const lines=[];
   for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),tc=await pg.getTextContent();const items=tc.items.filter(x=>x.str&&x.str.trim()).map(x=>({s:x.str,x:x.transform[4],y:x.transform[5]}));
     items.sort((a,b)=>b.y-a.y||b.x-a.x);const rows=[];items.forEach(it=>{const r=rows.find(q=>Math.abs(q.y-it.y)<3);if(r)r.it.push(it);else rows.push({y:it.y,it:[it]})});
